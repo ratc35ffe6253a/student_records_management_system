@@ -1,0 +1,21 @@
+# === Operating System Files ===
+.DS_Store
+Thumbs.db
+.directory
+
+# === Compiled Executables & Binaries ===
+*.exe
+*.out
+*.o
+*.obj
+student_system
+
+# === IDE & Code Editor Folders ===
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
