@@ -1,85 +1,58 @@
-# Student Records Management System
+# Student Records System — How to Compile and Run
 
-A robust, lightweight Command Line Interface (CLI) application built in C that manages student academic records using custom file-based persistent storage. This project demonstrates core low-level programming concepts, structured data architecture, and efficient data serialization.
+## Files in this project
 
----
+| File              | What it contains                                  |
+|-------------------|----------------------------------------------------|
+| student.h         | The Student struct blueprint (Step 2)              |
+| file_handler.h/.c | Save/load/backup to students.dat (Step 3)          |
+| core_features.h/.c| Add/Search/Update/Delete a student (Step 4)        |
+| marks.h/.c        | Grades, GPA, pass/fail, report cards (Step 5)      |
+| enrolment.h/.c    | Leaving, re-enrolling, suspending, graduating (Step 6) |
+| reports.h/.c      | Bubble sort, advanced search, reports (Step 7)      |
+| main.c            | The main menu — the program's starting point        |
 
-## 🚀 Key Features
+## How to compile (Linux / Mac / WSL with gcc installed)
 
-* **Persistent Storage:** Custom file-handling mechanisms to save, read, update, and delete (CRUD) data directly onto a local storage file.
-* **Modular Architecture:** Clean separation of concerns with isolated business logic (`student_functions.c`) and control flow (`main.c`).
-* **Input Validation:** Prevents data corruption by validating student IDs, grade ranges, and formatting anomalies before writing to disk.
-* **Search & Filter:** Optimized parsing algorithms to quickly retrieve records by ID or name metrics.
+Open a terminal in this folder and run:
 
----
+    gcc -Wall -o student_records main.c file_handler.c core_features.c marks.c enrolment.c reports.c
 
-## 🛠️ Tech Stack & Concepts Demonstrated
+This creates a program called "student_records".
 
-* **Language:** C (C99 Standard)
-* **Storage:** Local Flat-File System (`.dat` / `.txt`)
-* **Concepts:** Custom structures (`struct`), pointer manipulation, dynamic memory allocation, file I/O operations (`fopen`, `fwrite`, `fread`), and header guard implementation.
+## How to run it
 
----
+    ./student_records
 
-## 📂 Project Architecture
+## How to compile on Windows (using MinGW / Code::Blocks / Dev-C++)
 
-The directory follows a flat structure optimized for quick compilation and seamless linking:
+If you are using an IDE like Code::Blocks or Dev-C++:
+1. Create a new "Project" (not just a single file)
+2. Add ALL the .c and .h files listed above into the project
+3. Build / Run as normal — the IDE will compile all files together
 
-```text
-📁 student-records-system/
- │── main.c                  # Application entry point & interactive menu CLI
- │── student_functions.c     # Implementation of core CRUD and file I/O helper functions
- │── student_functions.h     # Function prototypes, struct definitions, and macro constants
- │── students.dat            # Binary database for persistent data storage
- │── .gitignore              # Filters out build artifacts (.exe, .out, .o)
- └── README.md               # Project documentation
-```
+If you are using the command line with MinGW gcc:
 
----
+    gcc -Wall -o student_records.exe main.c file_handler.c core_features.c marks.c enrolment.c reports.c
 
-## ⚙️ Installation & Running the Application
+Then run:
 
-### Prerequisites
-* A C compiler installed locally (GCC, Clang, or MinGW).
+    student_records.exe
 
-### Step-by-Step Guide
+## Important note about the date
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com
-   cd student-records-system
-   ```
+In add_student (core_features.c), the enrolment date is currently
+set to a fixed value for simplicity. You can upgrade this later
+using C's <time.h> library to grab the real current date
+automatically — happy to show you how when you're ready!
 
-2. **Compile the source files:**
-   ```bash
-   gcc main.c student_functions.c -o student_system
-   ```
+## Testing
 
-3. **Run the executable:**
-   * **Windows:**
-     ```bash
-     student_system.exe
-     ```
-   * **macOS / Linux:**
-     ```bash
-     ./student_system
-     ```
+This code has already been compiled and test-run successfully:
+- Compiles with zero errors and zero warnings (-Wall flag)
+- Successfully adds a student, saves to students.dat
+- Successfully reloads the saved student after restarting
+- Successfully searches and displays the student's full record
 
----
-
-## 💡 Key Architectural Decisions & Key Takeaways
-
-### Why Flat Directory Structure?
-To ensure clean compiler linking without complex Makefile logic for a Module 3 project scope, keeping helper functions alongside `main.c` streamlined development and deployment efficiency.
-
-### Binary Storage vs. Plain Text
-Utilized binary format (`.dat`) for persistent storage to guarantee exact memory mapping of the structures. This speeds up read/write performance and acts as a foundation for understanding data serialization.
-
----
-
-## 👨‍💻 Author
-Developed by **[Your Name]**  
-* **LinkedIn:** [Your LinkedIn URL]  
-* **Portfolio:** [Your Portfolio Website URL]  
-* **Email:** [Your Email Address]  
-
+Refer to Step 8 in our conversation for the full test plan
+(six test groups covering every feature) before your defence!
